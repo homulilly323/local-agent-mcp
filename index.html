@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="agent-token" content="__ACCESS_TOKEN__"><title>Agent 调度台</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body><header><strong>Agent 调度台</strong><nav aria-label="主导航"><button data-tab="team" aria-current="page">团队配置</button><button data-tab="runs">项目与运行</button></nav><span class="local">本地 · 127.0.0.1</span></header>
+<main><p id="notice" role="status" hidden></p>
+<div class="scope-layout"><aside class="task-tabs" aria-labelledby="task-tabs-title"><div class="task-tabs-heading"><h2 id="task-tabs-title">任务</h2><button id="add-team" type="button">＋ 新建任务</button></div><div id="task-tabs"></div><div class="task-management"><button id="delete-team" type="button" hidden>删除任务</button><button id="show-deleted-teams" type="button" hidden>已删除任务</button></div></aside><div class="scope-content">
+<section id="team-view"><div class="heading"><div><h1>团队配置</h1><p id="team-context"></p></div><div class="heading-actions"><button id="copy-default" type="button" hidden>复制默认团队</button><button id="add" class="primary">＋ 添加连接</button></div></div>
+<div class="team-layout"><div class="board">
+<section class="lane" data-role="worker"><h2>执行者</h2><p>并行完成开发和分析任务</p><div id="worker" class="cards"></div></section>
+<section class="lane architect" data-role="architect"><h2>架构师</h2><p>拆解需求、确定依赖并汇总结果</p><div id="architect" class="cards"></div></section>
+<section class="lane" data-role="senior"><h2>高级开发工程师</h2><p>处理复杂开发和审查任务</p><div id="senior" class="cards"></div></section>
+<section class="lane" data-role="pool"><h2>未分配连接</h2><p>把连接拖到角色栏，或使用卡片菜单。</p><div id="pool" class="cards"></div></section></div>
+<aside class="workflow panel" aria-labelledby="workflow-title"><h2 id="workflow-title">工作流状态</h2><div id="workflow"></div></aside></div></section>
+<section id="runs-view" hidden><div class="heading"><div><h1>项目与运行</h1><p id="run-context"></p></div><button id="add-project">＋ 登记项目</button></div>
+<form id="submit-run" class="panel"><label>项目<select name="projectId" required></select></label><label>需求<textarea name="request" placeholder="描述你希望团队完成的工作和验收条件" rows="3" maxlength="24000" required></textarea></label><button class="primary">提交给架构师</button></form>
+<div id="runs" class="run-list"></div></section></div></div></main>
+<dialog id="team-dialog"><form id="team-form"><h2>新建任务</h2><label>任务名称<input name="name" maxlength="80" required></label><label class="check"><input name="copyDefault" type="checkbox" checked> 复制默认团队的角色分配</label><div class="actions"><button type="button" data-close>取消</button><button class="primary">创建任务</button></div></form></dialog>
+<dialog id="deleted-teams-dialog" aria-labelledby="deleted-teams-title"><h2 id="deleted-teams-title">已删除任务</h2><div id="deleted-teams"></div><div class="actions"><button type="button" data-close>关闭</button></div></dialog>
+<dialog id="connection-dialog"><form id="connection-form"><h2 id="connection-title"></h2><input type="hidden" name="id"><label>名称<input name="name" maxlength="80" required></label>
+<label>接入方式<select name="kind"><option value="openai">DeepSeek / OpenAI 兼容接口</option><option value="codex">Codex CLI</option><option value="agy">Antigravity CLI</option><option value="gemini">Gemini API</option></select></label>
+<fieldset class="icon-picker"><legend>卡片图标</legend><div id="icon-options"></div></fieldset>
+<label data-api>模型 ID<input name="model"></label><label data-api>API 基础地址<input name="url" type="url"></label><label data-api>API 密钥<input name="key" type="password" autocomplete="off"></label><label data-api class="check"><input name="clearKey" type="checkbox"> 清除已有密钥</label>
+<label data-cli>CLI 路径<input name="executable" placeholder="留空自动查找"></label>
+<div data-cli class="cli-picker"><label>CLI 模型<select name="cliModel" aria-describedby="model-status"></select></label><button id="reload-models" type="button">刷新列表</button><p id="model-status" role="status"></p></div>
+<label id="reasoning-field" hidden>思考强度<select name="reasoningEffort" disabled></select></label>
+<label>并发上限<input name="limit" type="number" min="1" max="5" required></label><div class="actions"><button type="button" data-close>取消</button><button class="primary">保存连接</button></div></form></dialog>
+<dialog id="project-dialog"><form id="project-form"><h2>登记本地项目</h2><label>项目名称<input name="name"></label><label>Git 仓库绝对路径<input name="directory" required></label><label>可选测试程序的绝对路径<input name="exe"></label><label>测试参数（JSON 数组）<input name="args" placeholder='["test"]'></label><div class="actions"><button type="button" data-close>取消</button><button class="primary">登记项目</button></div></form></dialog>
+<dialog id="diff-dialog"><h2>任务变更</h2><pre id="diff"></pre><div class="actions"><button type="button" data-close>关闭</button></div></dialog></body></html>
+

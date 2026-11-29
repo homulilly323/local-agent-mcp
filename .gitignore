@@ -1,0 +1,14 @@
+node_modules/
+LocalAgentMCP/
+worktrees/
+.agent-test-*/
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+access-token
+service.lock
+*.log
+mcp_config.json
